@@ -2,8 +2,19 @@
 import { supabase } from '../lib/supabase';
 import { Producto, Transaccion, Receta, MovimientoTipo, UnidadTipo, MotivoTipo, Categoria } from '../types';
 
+// --- POLYFILL SEGURIDAD ---
+// Asegura que crypto.randomUUID funcione en todos los navegadores/entornos
+if (typeof crypto !== 'undefined' && !crypto.randomUUID) {
+  // @ts-ignore
+  crypto.randomUUID = () => {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+}
+
 // --- DATOS MOCK (Modo Demo) ---
-// Se usan strings aleatorios simulando UUIDs
 let mockCategorias: Categoria[] = [
     { id: '550e8400-e29b-41d4-a716-446655440000', nombre: 'Abarrotes' },
     { id: '550e8400-e29b-41d4-a716-446655440001', nombre: 'Lácteos' },
